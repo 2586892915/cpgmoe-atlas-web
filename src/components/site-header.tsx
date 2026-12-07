@@ -19,6 +19,7 @@ const BASE_LINKS = [
 const PRIMARY_LINKS = IS_PILOT
   ? [
       { href: "/atlas", label: "Atlas" },
+      { href: "/spatial", label: "Spatial" },
       { href: "/tissues", label: "Tissues" },
       { href: "/browser", label: "Gene & CpG" },
       { href: "/compare", label: "Compare" },

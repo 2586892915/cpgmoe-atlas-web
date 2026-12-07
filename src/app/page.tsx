@@ -10,6 +10,7 @@ import { pilotHeatmap, pilotRelease } from "@/lib/pilot";
 const TOOLS = IS_PILOT
   ? [
       { href: "/atlas", title: "Atlas" },
+      { href: "/spatial", title: "Spatial" },
       { href: "/tissues", title: "Tissues" },
       { href: "/browser", title: "Gene & CpG" },
       { href: "/compare", title: "Compare" },

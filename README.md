@@ -55,10 +55,11 @@ npm run qa:ui     # 需要先运行 npm run dev；使用本机 Edge 生成截图
 
 | 路由 | 说明 |
 | --- | --- |
-| `/` | 首页：全局搜索、四个入口、审计占位指标、模型与证据边界 |
+| `/` | 首页：全局搜索、工具入口、审计占位指标、模型与证据边界 |
 | `/datasets` | Phase 0 合成数据集表；pilot 模式下重定向到 `/tissues` |
 | `/datasets/[id]` | Phase 0 详情页；pilot 模式下重定向到 `/tissues` |
 | `/atlas` | 全量 Pan-tissue Atlas：染色体圆环选择 + 16 器官热图，485,403 CpG，可缩放到单个 CpG |
+| `/spatial` | 空间甲基化：DLPFC、乳腺、GBM、心梗对照/缺血五张 V4 逐 spot 预测图，支持缩放、悬停和点选 |
 | `/browser` | Gene / CpG probe / GRCh38 region 查询、基因示意、分布图、基因组轨道占位 |
 | `/compare` | 两组切换、群体均值、Δ 热图、无推断统计的边界声明 |
 | `/groups` | 兼容入口：重定向到 `/tissues`（组织优先） |

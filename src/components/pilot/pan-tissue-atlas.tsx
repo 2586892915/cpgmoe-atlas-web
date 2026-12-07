@@ -401,7 +401,7 @@ export function PanTissueAtlas() {
       setHover(null);
       return;
     }
-    const { row, rowIndex, column, x, y } = hit;
+    const { row, column, x, y } = hit;
     const start = column * windowBinSize;
     const end = Math.min(columns, start + windowBinSize);
     const valueAt = (values: number[]) => {
