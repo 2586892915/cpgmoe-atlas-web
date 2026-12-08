@@ -10,6 +10,10 @@
 
 输出：版本化的 `dataset_master`（Parquet/Postgres 均可），字段与 `AtlasDataset` 对齐。
 
+契约：见 [`DATASET_MASTER_CONTRACT.md`](DATASET_MASTER_CONTRACT.md) 与
+`src/lib/dataset-master.ts`。当前只定义审计产物的运行时校验与聚合规则，不发布任何
+生产数据或 coverage 计数。
+
 验收：
 
 - 每个 `n_cells` 可回溯到审计脚本与去重口径。
