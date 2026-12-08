@@ -189,7 +189,6 @@ screenshots/                 # 1440 / 1024 / 390 截图
 - [docs/API_CONTRACT.md](docs/API_CONTRACT.md)
 - [docs/DATA_STATE_MODEL.md](docs/DATA_STATE_MODEL.md)
 - [docs/INTEGRATION_PLAN.md](docs/INTEGRATION_PLAN.md)
-- [docs/DATASET_MASTER_CONTRACT.md](docs/DATASET_MASTER_CONTRACT.md)
 - [docs/LIMITATIONS.md](docs/LIMITATIONS.md)
 
 ## 许可与引用
