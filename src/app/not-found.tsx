@@ -1,25 +1,51 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+const LINKS = [
+  { href: "/atlas", label: "Pan-tissue Atlas" },
+  { href: "/tissues", label: "Browse tissues" },
+  { href: "/browser", label: "Search a gene or CpG" },
+  { href: "/spatial", label: "Spatial sections" },
+];
 
 export default function NotFound() {
   return (
-    <div className="shell py-20">
-      <div className="mx-auto max-w-xl text-center">
-        <p className="eyebrow">404</p>
-        <h1 className="mt-2 text-[28px] font-semibold text-ink">
-          This record is not in the demo catalogue
+    <div className="shell py-20 sm:py-28">
+      <div className="mx-auto max-w-xl">
+        <p className="micro-label text-primary">404</p>
+        <h1 className="mt-3 font-serif text-[32px] leading-tight text-[#0B2A6F] sm:text-[40px]">
+          Page not found
         </h1>
-        <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
-          The page may not exist, or the dataset identifier may not be part of
-          the synthetic demonstration set.
+        <p className="mt-3 text-[14px] leading-relaxed text-ink-soft">
+          The address may be mistyped, or the record may have been renamed. These
+          pages cover the whole atlas.
         </p>
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          <Link className="btn btn-primary" href="/">
-            Return home
-          </Link>
-          <Link className="btn btn-secondary" href="/datasets">
-            Browse datasets
-          </Link>
+
+        <div className="mt-7 divide-y divide-line border-y border-line">
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="group flex items-center justify-between gap-4 py-3.5"
+            >
+              <span className="text-[14px] font-medium text-ink transition-colors group-hover:text-primary">
+                {link.label}
+              </span>
+              <ArrowRight
+                className="h-4 w-4 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
         </div>
+
+        <Link
+          href="/"
+          className="mt-7 inline-flex h-10 items-center gap-2 bg-primary px-4 text-[12px] font-semibold text-white transition-colors hover:bg-primary-dark"
+          style={{ borderRadius: 3 }}
+        >
+          Back to the home page
+        </Link>
       </div>
     </div>
   );

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { CinematicHeader } from "@/components/cinematic-header";
+import { HeaderSearch } from "@/components/header-search";
 import { Logo } from "@/components/logo";
 import { IS_PILOT } from "@/lib/data-mode";
 
@@ -59,6 +60,7 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
               className={`relative flex items-center px-2.5 text-[13px] font-medium transition-colors ${
                 isActive(link.href)
                   ? "text-primary"
@@ -72,6 +74,8 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+
+        <HeaderSearch />
 
         <div className="ml-auto flex items-center gap-1">
           <nav aria-label="Secondary" className="hidden items-center gap-1 md:flex">
@@ -104,11 +108,15 @@ export function SiteHeader() {
 
       {open ? (
         <div id="mobile-nav" className="border-t border-line bg-paper lg:hidden">
+          <div className="shell pt-3">
+            <HeaderSearch variant="drawer" />
+          </div>
           <nav aria-label="Mobile" className="shell grid gap-1 py-3">
             {[...PRIMARY_LINKS, ...SECONDARY_LINKS].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
                 className={`flex items-center justify-between px-2 py-2.5 text-sm ${
                   isActive(link.href)
                     ? "bg-primary-wash font-medium text-primary"
@@ -116,7 +124,9 @@ export function SiteHeader() {
                 }`}
               >
                 {link.label}
-                <span className="text-2xs text-ink-faint">{link.href}</span>
+                <span className="text-2xs text-ink-faint" aria-hidden="true">
+                  →
+                </span>
               </Link>
             ))}
           </nav>

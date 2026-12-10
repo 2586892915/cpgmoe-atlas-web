@@ -30,6 +30,10 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Long unbreakable labels (probe ids, ontology strings) must never widen the
+     page on narrow viewports; clip instead of creating a horizontal scroller so
+     sticky headers keep working. */
+  overflow-x: clip;
 }
 
 ::selection {

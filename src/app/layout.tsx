@@ -4,14 +4,58 @@ import { DemoBanner } from "@/components/demo-banner";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
+const SITE_URL = "https://cpgmoe-atlas-web.vercel.app";
+const TITLE = "CPGMoE Atlas — predicted single-cell DNA methylation";
+const DESCRIPTION =
+  "Search 485,403 CpG sites with predicted methylation across 2,093 tissue and cell-type groups. Query by gene, probe or GRCh38 region, and browse tissues, cell types and spatial sections.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "CPGMoE Atlas — predicted single-cell DNA methylation",
+    default: TITLE,
     template: "%s · CPGMoE Atlas",
   },
-  description:
-    "A searchable atlas of predicted, panel-based single-cell DNA methylation inferred from RNA expression by CPGMoE. Phase 0 synthetic demo.",
-  robots: { index: false, follow: false },
+  description: DESCRIPTION,
+  applicationName: "CPGMoE Atlas",
+  keywords: [
+    "CPGMoE",
+    "DNA methylation",
+    "single-cell",
+    "atlas",
+    "CpG",
+    "GRCh38",
+    "epigenetics",
+    "transcriptome",
+  ],
+  authors: [{ name: "CPGMoE Atlas" }],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  openGraph: {
+    type: "website",
+    siteName: "CPGMoE Atlas",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "CPGMoE Atlas — predicted single-cell methylation",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
+  icons: { icon: "/icon.svg" },
 };
 
 export const viewport: Viewport = {

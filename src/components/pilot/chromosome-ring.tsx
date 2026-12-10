@@ -308,6 +308,8 @@ export function ChromosomeRing({
               type="button"
               onClick={() => onSelect(entry.chr)}
               className={`border px-0.5 py-1 text-[9px] transition-colors ${
+                entry.chr === "alt" ? "col-span-8" : ""
+              } ${
                 active
                   ? "border-[#D9772A] bg-[#FFF4EA] text-[#B85F19]"
                   : "border-line bg-white text-ink-faint hover:border-primary/40 hover:text-ink-soft"

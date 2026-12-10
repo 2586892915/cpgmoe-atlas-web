@@ -106,15 +106,15 @@ export function PilotBrowser({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-      <div>
+      <div className="min-w-0">
         <form
           onSubmit={(event) => {
             event.preventDefault();
             void runSearch(query.trim());
           }}
-          className="flex gap-2"
+          className="flex flex-col gap-2 sm:flex-row"
         >
-          <div className="relative flex-1">
+          <div className="relative min-w-0 flex-1">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint"
               aria-hidden="true"
@@ -129,7 +129,7 @@ export function PilotBrowser({
           </div>
           <button
             type="submit"
-            className="h-11 bg-primary px-5 text-[12px] font-semibold text-white transition-colors hover:bg-primary-dark"
+            className="h-11 shrink-0 bg-primary px-5 text-[12px] font-semibold text-white transition-colors hover:bg-primary-dark sm:w-auto"
             style={{ borderRadius: 3 }}
           >
             {loading ? "Searching…" : "Search"}
@@ -159,7 +159,7 @@ export function PilotBrowser({
           </p>
         ) : null}
 
-        <div className="mt-5 flex items-center justify-between border-b border-line pb-2">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line pb-2">
           <p className="micro-label">
             {results.query_type === "empty"
               ? "Search the panel"
@@ -261,7 +261,7 @@ export function PilotBrowser({
         ) : null}
       </div>
 
-      <div className="lg:sticky lg:top-20">
+      <div className="min-w-0 lg:sticky lg:top-20">
         <CpgPanel cpgId={selected} />
       </div>
     </div>

@@ -50,10 +50,21 @@ const ROW_HEIGHT = 22;
 const PAD_TOP = 12;
 const AXIS_HEIGHT = 34;
 
+const COMPACT_LABELS: Record<string, string> = {
+  "Central Nervous System": "CNS",
+  "Musculoskeletal Connective": "Musculoskeletal",
+  "Lymphoid Hematopoietic": "Lymphoid / blood",
+  "Head Neck Oral": "Head & neck",
+  "Eye Retina": "Eye / retina",
+  "Renal Urinary": "Renal / urinary",
+  "Other Or Unmapped": "Other / unmapped",
+};
+
 function prettyLabel(value: string) {
-  return value
+  const pretty = value
     .replace(/_/g, " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return COMPACT_LABELS[pretty] ?? pretty;
 }
 
 function formatBp(value: number) {

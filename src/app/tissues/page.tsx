@@ -55,9 +55,6 @@ export default async function TissuesPage({
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <Badge tone="warm" dot>
-            Pilot release
-          </Badge>
           <Badge tone="neutral">{pilotRelease.n_organ_systems} organ systems</Badge>
         </div>
       </div>
