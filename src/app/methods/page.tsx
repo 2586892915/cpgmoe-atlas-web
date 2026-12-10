@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { IS_PILOT } from "@/lib/data-mode";
+import { CURRENT_MODEL, PANEL_MODEL } from "@/lib/model";
 import { pilotRelease } from "@/lib/pilot";
 
 export const metadata: Metadata = {
@@ -107,6 +108,11 @@ export default function MethodsPage() {
                   served by this website. Groups with fewer than three donors or
                   two studies are marked exploratory.
                 </p>
+                <p>
+                  Spatial sections are a separate V4 release: spot-level module
+                  scores from CPGMoE-SC-V4 (step 35,000) on five public Visium
+                  sections. They are not derived from the Full-S3 panel above.
+                </p>
               </>
             ) : (
               <>
@@ -131,37 +137,82 @@ export default function MethodsPage() {
 
           <Section id="model" title="Model">
             <p>
-              CPGMoE is the primary model family. It is trained on bulk
-              multi-omics data and predicts DNA methylation for a specified
-              Illumina 450K panel CpG space. The portal uses the term{" "}
-              <em>predicted DNA methylation</em> throughout; it does not imply
-              experimental measurement.
+              Two checkpoints are behind this deployment. Every data page states
+              which one produced the numbers you are looking at; the site never
+              mixes them inside a single figure.
             </p>
-            <dl className="panel divide-y divide-line text-[12px]">
-              {[
-                ["Input", "Human single-cell RNA expression (GRCh38-aligned)"],
-                ["Target", "450K panel CpG beta values"],
-                ["Training domain", "TCGA bulk multi-omics"],
-                ["Output", "Predicted beta in [0, 1]"],
-                [
-                  "Checkpoint",
-                  IS_PILOT
-                    ? `Full-S3 ${pilotRelease.checkpoint.sha256.slice(0, 16)}… (offline)`
-                    : "Not loaded in Phase 0; hash is null",
-                ],
-                [
-                  "Inference",
-                  IS_PILOT
-                    ? "Not executed by this website; aggregates are consumed as-is"
-                    : "Not executed by this website",
-                ],
-              ].map(([label, value]) => (
-                <div key={label} className="grid grid-cols-[130px_1fr] gap-3 px-3 py-2">
-                  <dt className="text-ink-faint">{label}</dt>
-                  <dd className="text-ink-soft">{value}</dd>
+
+            <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
+              {[CURRENT_MODEL, PANEL_MODEL].map((model) => (
+                <div key={model.model_id} className="bg-white px-3 py-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-[13px] font-semibold text-ink">{model.display_name}</p>
+                    <Badge tone={model.model_id === CURRENT_MODEL.model_id ? "primary" : "neutral"} dot>
+                      {model.checkpoint_step ? `step ${model.checkpoint_step.toLocaleString("en-US")}` : "pilot"}
+                    </Badge>
+                  </div>
+                  <p className="mt-1 text-[11px] text-ink-faint">
+                    Powers {model.powers.join(", ")}.
+                  </p>
+                  <dl className="mt-2 grid gap-1 text-[11px]">
+                    {"architecture" in model ? (
+                      <div>
+                        <dt className="text-ink-faint">Architecture</dt>
+                        <dd className="text-ink-soft">{model.architecture}</dd>
+                      </div>
+                    ) : null}
+                    {model.rna_panel_genes ? (
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-ink-faint">RNA panel</dt>
+                        <dd className="tabular">{model.rna_panel_genes.toLocaleString("en-US")} genes</dd>
+                      </div>
+                    ) : null}
+                    {"experts" in model ? (
+                      <>
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-faint">Experts</dt>
+                          <dd className="tabular">{model.experts}</dd>
+                        </div>
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-faint">Donor states</dt>
+                          <dd className="tabular">{model.donor_states.toLocaleString("en-US")}</dd>
+                        </div>
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-faint">CpG background</dt>
+                          <dd className="tabular">{model.cpg_background.toLocaleString("en-US")}</dd>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-ink-faint">Release</dt>
+                        <dd className="mono">{model.release_id}</dd>
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <dt className="text-ink-faint">Checkpoint sha256</dt>
+                      <dd className="mono break-all text-[10px] leading-snug">{model.checkpoint_sha256}</dd>
+                    </div>
+                  </dl>
                 </div>
               ))}
-            </dl>
+            </div>
+
+            <p>
+              <strong className="font-medium text-ink">Why the CpG atlas still
+              carries the pilot numbers.</strong> The 485,403-CpG group means were
+              produced from the 3M-cell Full-S3 run. Rebuilding them on
+              CPGMoE-SC-V4 requires re-decoding every group against the 14,813-gene
+              panel, which runs on the GPU cluster rather than in this web app;
+              until that release lands, the per-CpG pages are labelled{" "}
+              <span className="mono">Full-S3 pilot</span> and the spatial pages are
+              labelled <span className="mono">CPGMoE-SC-V4</span>.
+            </p>
+            <p>
+              <strong className="font-medium text-ink">Inference is offline.</strong>{" "}
+              The site serves pre-computed aggregates; it never runs a model, never
+              sees per-cell predictions, and never returns a value that was not
+              written by the release pipeline.
+            </p>
           </Section>
 
           <Section id="semantics" title="Prediction semantics">

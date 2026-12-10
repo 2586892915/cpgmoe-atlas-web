@@ -407,7 +407,7 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
                     {score.label}: {formatValue(hover.spot.scores[score.key] ?? 0)}
                   </p>
                   {hover.spot.genes ? (
-                    <p className="text-ink-faint">{hover.spot.genes} V3 genes</p>
+                    <p className="text-ink-faint">{hover.spot.genes} panel genes detected</p>
                   ) : null}
                 </div>
               ) : null}
@@ -442,7 +442,7 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
                   </p>
                 </div>
                 <div className="bg-white px-3 py-2">
-                  <p className="uppercase text-ink-faint">V3 genes</p>
+                  <p className="uppercase text-ink-faint">Panel genes</p>
                   <p className="tabular mt-1 text-[12px] font-medium text-ink">
                     {picked.genes ?? "—"}
                   </p>

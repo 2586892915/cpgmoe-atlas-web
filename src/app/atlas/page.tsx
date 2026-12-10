@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AtlasExplorer } from "@/components/atlas/atlas-explorer";
 import { PanTissueAtlas } from "@/components/pilot/pan-tissue-atlas";
+import { DataSource } from "@/components/data-source";
 import { Badge } from "@/components/ui/badge";
 import { IS_PILOT } from "@/lib/data-mode";
 import { pilotRelease } from "@/lib/pilot";
@@ -41,6 +42,8 @@ export default async function AtlasPage({
             <Badge tone="neutral">16 organ systems</Badge>
           </div>
         </div>
+
+        <DataSource scope="panel" className="mt-3" />
 
         <PanTissueAtlas />
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DataSource } from "@/components/data-source";
 import { Badge } from "@/components/ui/badge";
 import { getCellTypeSignature, SIGNATURE_META } from "@/lib/signatures";
 
@@ -46,6 +47,8 @@ export default async function CellTypePage({
           <Badge tone="neutral">{signature.n_datasets} studies</Badge>
         </div>
       </div>
+
+      <DataSource scope="panel" className="mt-3" />
 
       <div className="mt-5 grid gap-px border border-line bg-line sm:grid-cols-4">
         {[

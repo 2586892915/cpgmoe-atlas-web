@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BrowserExplorer } from "@/components/browser/browser-explorer";
 import { PilotBrowser } from "@/components/pilot/browser-explorer";
+import { DataSource } from "@/components/data-source";
 import { Badge } from "@/components/ui/badge";
 import { IS_PILOT } from "@/lib/data-mode";
 import { searchPilot } from "@/lib/pilot";
@@ -62,6 +63,8 @@ export default async function BrowserPage({
             </Badge>
           </div>
         </div>
+
+        <DataSource scope="panel" className="mt-3" />
 
         <div className="mt-5">
           <PilotBrowser

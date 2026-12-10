@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { DataSource } from "@/components/data-source";
 import { Badge } from "@/components/ui/badge";
 import { humanize } from "@/lib/format";
 import { fullTopCpgsForGroup, GROUP_TOP_N_CPGS } from "@/lib/group-top-cpgs";
@@ -77,6 +78,8 @@ export default async function GroupPage({
           )}
         </div>
       </div>
+
+      <DataSource scope="panel" className="mt-3" />
 
       <div className="mt-5 grid gap-px border border-line bg-line sm:grid-cols-4">
         {[

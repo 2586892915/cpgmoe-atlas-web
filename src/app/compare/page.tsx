@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CompareExplorer } from "@/components/compare/compare-explorer";
+import { DataSource } from "@/components/data-source";
 import { Badge } from "@/components/ui/badge";
 import { IS_PILOT } from "@/lib/data-mode";
 import {
@@ -70,6 +71,8 @@ export default async function ComparePage({
             </Badge>
           </div>
         </div>
+
+        <DataSource scope="panel" className="mt-3" />
 
         <form action="/compare" className="mt-5 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <label className="block">

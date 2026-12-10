@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DataSource } from "@/components/data-source";
 import { SpatialViewer, type SpatialDataset } from "@/components/spatial/spatial-viewer";
 import { Badge } from "@/components/ui/badge";
 import catalog from "@/data/spatial/catalog.json";
@@ -31,6 +32,8 @@ export default function SpatialPage() {
           <Badge tone="neutral">V4 predicted</Badge>
         </div>
       </div>
+
+      <DataSource scope="spatial" className="mt-3" />
 
       <SpatialViewer catalog={sections} />
     </div>

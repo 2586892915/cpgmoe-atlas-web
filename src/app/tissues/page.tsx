@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
+import { DataSource } from "@/components/data-source";
 import { Badge } from "@/components/ui/badge";
 import { IS_PILOT } from "@/lib/data-mode";
 import { count, humanize } from "@/lib/format";
@@ -58,6 +59,8 @@ export default async function TissuesPage({
           <Badge tone="neutral">{pilotRelease.n_organ_systems} organ systems</Badge>
         </div>
       </div>
+
+      <DataSource scope="panel" className="mt-3" />
 
       <form action="/tissues" className="mt-5 flex flex-wrap gap-2">
         <div className="relative min-w-[240px] flex-1">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import fs from "node:fs";
 import path from "node:path";
+import Link from "next/link";
 import {
   Code2,
   Download,
@@ -8,7 +9,9 @@ import {
   Info,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { DataSource } from "@/components/data-source";
 import { IS_PILOT } from "@/lib/data-mode";
+import { CURRENT_MODEL, PANEL_MODEL } from "@/lib/model";
 import { pilotRelease } from "@/lib/pilot";
 
 export const metadata: Metadata = {
@@ -36,8 +39,8 @@ const PILOT_FILES = [
   },
   {
     name: "cpgs.csv",
-    label: "512-CpG panel",
-    detail: "hg38 chr/pos, island relation, gene, promoter, panel variance",
+    label: "512-CpG heatmap panel",
+    detail: "hg38 chr/pos, island relation, gene, promoter, panel variance (Atlas columns)",
   },
   {
     name: "cpg_stats.csv",
@@ -47,12 +50,17 @@ const PILOT_FILES = [
   {
     name: "heatmap_organ_systems.csv",
     label: "Organ-system matrix",
-    detail: "16 organ systems × 512 CpGs, cell-weighted mean predicted β",
+    detail: "16 organ systems × 512 heatmap CpGs, cell-weighted mean predicted β",
   },
   {
     name: "release.json",
     label: "Release manifest",
     detail: "release id, counts, aggregation, checkpoint sha256, caveat",
+  },
+  {
+    name: "model.json",
+    label: "Model card",
+    detail: "CPGMoE-SC-V4 and Full-S3 pilot checkpoints, steps, and what each powers",
   },
 ];
 
@@ -86,13 +94,12 @@ export default function DownloadsPage() {
         </Badge>
       </div>
 
+      <DataSource scope="panel" className="mt-3" />
+
       {IS_PILOT ? (
         <section className="mt-5">
           <div className="flex flex-wrap items-end justify-between gap-2 border-b border-line pb-2">
             <p className="micro-label">Available now · {pilotRelease.release_id}</p>
-            <p className="text-[10px] text-ink-faint">
-              Aggregated predicted β · not measured methylation
-            </p>
           </div>
           <div className="divide-y divide-line">
             {PILOT_FILES.map((file) => (
@@ -138,6 +145,62 @@ export default function DownloadsPage() {
           </div>
         </section>
       ) : null}
+
+      <section className="mt-8" aria-labelledby="models-heading">
+        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-line pb-2">
+          <div>
+            <h2 id="models-heading" className="text-[18px] font-semibold text-ink">
+              Models behind these releases
+            </h2>
+            <p className="mt-1 text-[12px] text-ink-faint">
+              Two checkpoints are in use; every page states which one produced its numbers.
+            </p>
+          </div>
+          <Link href="/methods#model" className="text-[12px] text-primary hover:underline">
+            Model card →
+          </Link>
+        </div>
+        <div className="mt-4 grid gap-px border border-line bg-line sm:grid-cols-2">
+          {[CURRENT_MODEL, PANEL_MODEL].map((model) => (
+            <div key={model.model_id} className="bg-white px-4 py-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-[14px] font-semibold text-ink">{model.display_name}</p>
+                <Badge tone={model.model_id === CURRENT_MODEL.model_id ? "primary" : "neutral"} dot>
+                  {model.checkpoint_step ? `step ${model.checkpoint_step.toLocaleString("en-US")}` : "pilot"}
+                </Badge>
+              </div>
+              <dl className="mt-3 grid gap-1 text-[11px]">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-ink-faint">Powers</dt>
+                  <dd className="text-right text-ink-soft">{model.powers.join(" · ")}</dd>
+                </div>
+                {model.rna_panel_genes ? (
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-ink-faint">RNA panel</dt>
+                    <dd className="tabular text-right text-ink-soft">
+                      {model.rna_panel_genes.toLocaleString("en-US")} genes
+                    </dd>
+                  </div>
+                ) : null}
+                {"experts" in model ? (
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-ink-faint">Experts / states</dt>
+                    <dd className="tabular text-right text-ink-soft">
+                      {model.experts} / {model.donor_states.toLocaleString("en-US")}
+                    </dd>
+                  </div>
+                ) : null}
+                <div className="flex justify-between gap-3">
+                  <dt className="text-ink-faint">Checkpoint</dt>
+                  <dd className="mono text-right text-ink-soft">
+                    {model.checkpoint_sha256.slice(0, 12)}…
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="mt-8" aria-labelledby="api-heading">
         <div className="flex flex-wrap items-end justify-between gap-2">

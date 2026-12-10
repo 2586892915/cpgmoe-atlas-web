@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-10",
+  "site": "https://cpgmoe-atlas-web.vercel.app",
+  "current_model": {
+    "model_id": "cpgmoe-sc-v4",
+    "display_name": "CPGMoE-SC-V4",
+    "checkpoint_step": 35000,
+    "checkpoint_file": "v4_allchrom_sc_mixup50_35k/best_sc_auc.pt",
+    "checkpoint_sha256": "fe69b6f38a51dd4163a4ebdbcd75e85e2f15e9f6e51d9a80d7cf9d59ae935aef",
+    "rna_panel_genes": 14813,
+    "architecture": "BiMamba-2 encoder + RNA-only mixture of experts + FP32 head",
+    "experts": 8,
+    "donor_states": 6039,
+    "cpg_background": 29401360,
+    "training": "Bulk 40k steps, then 35k single-cell steps with donor- and state-consistent mixup50",
+    "powers": ["Spatial sections"]
+  },
+  "panel_release_model": {
+    "model_id": "fulls3-pilot",
+    "display_name": "Full-S3 pilot",
+    "release_id": "pilot_3m_20261024",
+    "checkpoint_file": "fulls3_weights",
+    "checkpoint_bytes": 185052254,
+    "checkpoint_sha256": "1f1fcfce618ba29299f1ff31dd4892af0af73ec4e1e4767e47404effed5ec7ea",
+    "cells": 3000000,
+    "groups": 2093,
+    "panel_cpgs": 485403,
+    "powers": ["Atlas", "Tissues", "Gene & CpG", "Compare", "Downloads"]
+  },
+  "note": "Predicted values, not measured methylation. The 485,403-CpG group means were produced by the Full-S3 3M-cell pilot; the CPGMoE-SC-V4 rebuild of that panel is not released yet."
+}
