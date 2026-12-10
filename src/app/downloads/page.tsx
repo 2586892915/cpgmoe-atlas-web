@@ -129,12 +129,12 @@ export default function DownloadsPage() {
               </p>
               <p className="mt-0.5 text-[11px] text-ink-soft">
                 569 cell types (276 MB) · 207 tissues (96 MB) · 16 organs
-                (7.5 MB) · 2,093 tissue × cell types (1.0 GB). uint8, CpG-major;
+                (7.4 MB) · 2,093 tissue × cell types (1.0 GB). uint8, CpG-major;
                 offset = panel_index × n_groups.
               </p>
             </div>
             <a
-              href="https://github.com/2586892915/cpgmoe-atlas-web/releases/tag/pilot-full450k-v1"
+              href="https://github.com/2586892915/cpgmoe-atlas-web/releases/tag/v4-full450k-v1"
               target="_blank"
               rel="noreferrer"
               className="btn btn-secondary shrink-0"
@@ -284,7 +284,7 @@ GET /api/v1/schema`}
 
 # Response always contains
 "data_mode": "pilot_predicted"
-"release_id": "pilot_3m_20261024"
+"release_id": "v4_full450k_20261210"
 "statistical_tests": "unavailable"`
   : `POST /api/v1/preview/predictions
 { "dataset_id": "DEMO_LUNG_ADENO_01",

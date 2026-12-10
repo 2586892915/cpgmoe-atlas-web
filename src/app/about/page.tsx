@@ -17,7 +17,7 @@ export default function AboutPage() {
         </h1>
         <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
           A portal for predicted single-cell methylation. The CpG atlas serves
-          the 3M-cell Full-S3 aggregate; spatial sections are produced by
+          the CPGMoE-SC-V4 rebuild over the 3M pilot cells; spatial sections use
           CPGMoE-SC-V4 (step 35,000).
         </p>
         <div className="mt-3 flex flex-wrap gap-2">

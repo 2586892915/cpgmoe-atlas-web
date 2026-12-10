@@ -78,10 +78,9 @@ export default function MethodsPage() {
             {IS_PILOT ? (
               <>
                 <p>
-                  This deployment serves the 3M-cell Full-S3 pilot:
-                  {" "}
-                  {pilotRelease.n_cells_in_groups.toLocaleString("en-US")} cells
-                  across {pilotRelease.n_groups.toLocaleString("en-US")}{" "}
+                  This deployment serves the CPGMoE-SC-V4 rebuild of the 3M-cell
+                  pilot: {pilotRelease.n_cells_in_groups.toLocaleString("en-US")}{" "}
+                  cells across {pilotRelease.n_groups.toLocaleString("en-US")}{" "}
                   tissue × cell-type groups, with full-panel predicted β across{" "}
                   {pilotRelease.n_full_profile_cpgs.toLocaleString("en-US")} CpGs.
                 </p>
@@ -109,9 +108,10 @@ export default function MethodsPage() {
                   two studies are marked exploratory.
                 </p>
                 <p>
-                  Spatial sections are a separate V4 release: spot-level module
-                  scores from CPGMoE-SC-V4 (step 35,000) on five public Visium
-                  sections. They are not derived from the Full-S3 panel above.
+                  Spatial sections use the same CPGMoE-SC-V4 checkpoint: spot-level
+                  module scores on five public Visium sections. They are decoded
+                  from spatial RNA rather than from the panel above, so they are
+                  reported separately.
                 </p>
               </>
             ) : (
@@ -198,20 +198,21 @@ export default function MethodsPage() {
             </div>
 
             <p>
-              <strong className="font-medium text-ink">Why the CpG atlas still
-              carries the pilot numbers.</strong> The 485,403-CpG group means were
-              produced from the 3M-cell Full-S3 run. Rebuilding them on
-              CPGMoE-SC-V4 requires re-decoding every group against the 14,813-gene
-              panel, which runs on the GPU cluster rather than in this web app;
-              until that release lands, the per-CpG pages are labelled{" "}
-              <span className="mono">Full-S3 pilot</span> and the spatial pages are
-              labelled <span className="mono">CPGMoE-SC-V4</span>.
+              <strong className="font-medium text-ink">The CpG atlas is built
+              on CPGMoE-SC-V4.</strong> For each of the 2,093 tissue × cell-type
+              groups, the 3M pilot cells are averaged in the model&apos;s 512-d
+              cell-state space and that group vector is decoded once for all
+              485,403 panel CpGs. The aggregation is therefore{" "}
+              <span className="mono">mean_v_cell_per_group_then_v4_decode</span>,
+              which is not identical to averaging per-cell predictions; the
+              release notes say so explicitly. 4,357 panel CpGs lie outside the
+              29.4M CpG vocabulary and carry the panel mean.
             </p>
             <p>
-              <strong className="font-medium text-ink">Inference is offline.</strong>{" "}
-              The site serves pre-computed aggregates; it never runs a model, never
-              sees per-cell predictions, and never returns a value that was not
-              written by the release pipeline.
+              <strong className="font-medium text-ink">Every value is
+              predicted.</strong> The site serves pre-computed aggregates; it never
+              runs a model, never sees per-cell predictions, and never returns a
+              value that was not written by the release pipeline.
             </p>
           </Section>
 

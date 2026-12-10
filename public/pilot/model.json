@@ -12,20 +12,24 @@
     "experts": 8,
     "donor_states": 6039,
     "cpg_background": 29401360,
-    "training": "Bulk 40k steps, then 35k single-cell steps with donor- and state-consistent mixup50",
-    "powers": ["Spatial sections"]
+    "aggregation": "mean_v_cell_per_group_then_v4_decode",
+    "release_id": "v4_full450k_20261210",
+    "powers": ["Atlas", "Tissues", "Gene & CpG", "Compare", "Downloads", "Spatial"]
   },
-  "panel_release_model": {
+  "previous_release": {
     "model_id": "fulls3-pilot",
     "display_name": "Full-S3 pilot",
     "release_id": "pilot_3m_20261024",
-    "checkpoint_file": "fulls3_weights",
-    "checkpoint_bytes": 185052254,
     "checkpoint_sha256": "1f1fcfce618ba29299f1ff31dd4892af0af73ec4e1e4767e47404effed5ec7ea",
-    "cells": 3000000,
-    "groups": 2093,
-    "panel_cpgs": 485403,
-    "powers": ["Atlas", "Tissues", "Gene & CpG", "Compare", "Downloads"]
+    "note": "Superseded by the CPGMoE-SC-V4 rebuild; kept for provenance only."
   },
-  "note": "Predicted values, not measured methylation. The 485,403-CpG group means were produced by the Full-S3 3M-cell pilot; the CPGMoE-SC-V4 rebuild of that panel is not released yet."
+  "panel": {
+    "groups_tissue_celltype": 2093,
+    "groups_celltype": 569,
+    "groups_tissue": 207,
+    "groups_organ": 16,
+    "cpgs": 485403,
+    "cells_in_groups": 2933703
+  },
+  "note": "Predicted values, not measured methylation. Group means are the mean v_cell of the 3M pilot cells decoded with CPGMoE-SC-V4, not the mean of per-cell predictions."
 }

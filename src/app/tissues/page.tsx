@@ -9,7 +9,7 @@ import { listTissues, pilotRelease } from "@/lib/pilot";
 
 export const metadata: Metadata = {
   title: "Tissues",
-  description: "Tissues profiled by the CPGMoE 3M-cell pilot.",
+  description: "Tissues profiled by CPGMoE-SC-V4 over the 3M-cell pilot.",
 };
 
 export default async function TissuesPage({

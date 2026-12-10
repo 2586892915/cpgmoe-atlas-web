@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CURRENT_MODEL, PANEL_MODEL, modelLabel } from "@/lib/model";
+import { CURRENT_MODEL, modelLabel } from "@/lib/model";
 import { IS_PILOT } from "@/lib/data-mode";
 
 /**
@@ -15,11 +15,11 @@ export function DataSource({
 }) {
   if (!IS_PILOT) return null;
 
-  const model = scope === "spatial" ? CURRENT_MODEL : PANEL_MODEL;
+  const model = CURRENT_MODEL;
   const detail =
     scope === "spatial"
       ? "spot-level programs"
-      : `release ${PANEL_MODEL.release_id}`;
+      : `release ${CURRENT_MODEL.release_id}`;
 
   return (
     <div

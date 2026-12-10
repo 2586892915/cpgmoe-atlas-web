@@ -38,7 +38,7 @@ const FILES: Record<FullLevel, string> = {
 
 const BASE_URL = (
   process.env.PILOT_PROFILE_BASE_URL ??
-  "https://github.com/2586892915/cpgmoe-atlas-web/releases/download/pilot-full450k-v1"
+  "https://github.com/2586892915/cpgmoe-atlas-web/releases/download/v4-full450k-v1"
 ).replace(/\/$/, "");
 
 export const FULL_LEVELS: { id: FullLevel; label: string; n_groups: number }[] = [

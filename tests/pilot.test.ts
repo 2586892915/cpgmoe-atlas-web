@@ -114,7 +114,7 @@ describe("pilot API routes", () => {
     expect(response.headers.get("X-Data-Mode")).toBe("pilot_predicted");
     const body = (await response.json()) as Record<string, unknown>;
     expect(body.data_mode).toBe("pilot_predicted");
-    expect(body.release_id).toBe("pilot_3m_20261024");
+    expect(body.release_id).toBe("v4_full450k_20261210");
   });
 
   it("GET /api/v1/pilot/cpgs/[id] returns group values", async () => {

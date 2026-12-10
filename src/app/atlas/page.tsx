@@ -12,7 +12,7 @@ import { DEMO_CPGS } from "@/mock/methylation";
 export const metadata: Metadata = {
   title: "Atlas",
   description:
-    "Pilot pan-tissue predicted methylation atlas built from 3M-cell Full-S3 outputs.",
+    "Pan-tissue predicted methylation atlas decoded with CPGMoE-SC-V4 across 485,403 panel CpGs.",
 };
 
 export default async function AtlasPage({

@@ -122,7 +122,7 @@ export default async function TissuePage({
         <div>
           <p className="micro-label">Tissue-level CpG shifts</p>
           <p className="mt-1 text-[11px] text-ink-faint">
-            Full 485,403-CpG panel · ranked by |Δβ| vs the pan-panel mean.
+            Full 485,403-CpG panel · ranked by |Δβ| vs the mean across groups.
           </p>
         </div>
       </div>

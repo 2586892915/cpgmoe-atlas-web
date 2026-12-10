@@ -70,7 +70,7 @@ export default async function CellTypePage({
         <div>
           <p className="micro-label">Top predicted deviations</p>
           <p className="mt-1 text-[11px] text-ink-faint">
-            Ranked by |β − panel mean|, restricted to CpGs with variance ≥{" "}
+            Ranked by |β − level mean|, restricted to CpGs with variance ≥{" "}
             {SIGNATURE_META.min_variance}.
           </p>
         </div>

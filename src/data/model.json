@@ -12,7 +12,10 @@
     "donor_states": 6039,
     "cpg_background": 29401360,
     "training": "Bulk 40k steps, then 35k single-cell steps with donor- and state-consistent mixup50",
-    "powers": ["Spatial sections"]
+    "aggregation": "mean_v_cell_per_group_then_v4_decode",
+    "release_id": "v4_full450k_20261210",
+    "generated_at": "2026-12-10",
+    "powers": ["Atlas", "Tissues", "Gene & CpG", "Compare", "Downloads", "Spatial"]
   },
   "panel": {
     "model_id": "fulls3-pilot",
@@ -25,6 +28,6 @@
     "cells": 3000000,
     "release_id": "pilot_3m_20261024",
     "generated_at": "2026-10-24",
-    "powers": ["Atlas", "Tissues", "Gene & CpG", "Compare", "Downloads"]
+    "powers": ["Previous release", "superseded by CPGMoE-SC-V4"]
   }
 }

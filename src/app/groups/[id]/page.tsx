@@ -119,7 +119,7 @@ export default async function GroupPage({
         <div>
           <p className="micro-label">Candidate signature CpGs</p>
           <p className="mt-1 text-[11px] text-ink-faint">
-            Top 30 by |β − panel mean| across all{" "}
+            Top 30 by |β − level mean| across all{" "}
             {GROUP_TOP_N_CPGS.toLocaleString("en-US")} CpGs.
           </p>
         </div>

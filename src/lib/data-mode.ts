@@ -21,7 +21,7 @@ export const MODEL_EVIDENCE_NOTE =
 /**
  * Phase 1 mode switch.
  *
- * `pilot_predicted` serves the 3M-cell Full-S3 pilot aggregates that have been
+ * `pilot_predicted` serves the CPGMoE-SC-V4 group aggregates over the 3M pilot cells that have been
  * produced offline. `synthetic_demo` keeps the original Phase 0 demo available
  * (set NEXT_PUBLIC_ATLAS_MODE=synthetic_demo). The switch never changes the
  * meaning of a stored value: pilot responses carry their own release id.
