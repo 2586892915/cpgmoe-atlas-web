@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DataSource } from "@/components/data-source";
 import { Badge } from "@/components/ui/badge";
+import { ConfidenceBadge } from "@/components/confidence-badge";
 import { getCellTypeSignature, SIGNATURE_META } from "@/lib/signatures";
 
 export const metadata: Metadata = {
@@ -35,15 +36,14 @@ export default async function CellTypePage({
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          {signature.supported ? (
-            <Badge tone="primary" dot>
-              ≥100 cells
-            </Badge>
-          ) : (
-            <Badge tone="warm" dot>
-              Exploratory support
-            </Badge>
-          )}
+          <ConfidenceBadge
+            group={{
+              group_index: index,
+              n_cells: signature.n_cells,
+              n_donors: signature.n_donors,
+              n_datasets: signature.n_datasets,
+            }}
+          />
           <Badge tone="neutral">{signature.n_datasets} studies</Badge>
         </div>
       </div>

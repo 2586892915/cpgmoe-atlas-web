@@ -4,10 +4,10 @@ import { IS_PILOT } from "@/lib/data-mode";
 
 const PORTAL_LINKS = IS_PILOT
   ? [
-      ["/atlas", "Atlas"],
-      ["/tissues", "Tissues"],
-      ["/browser", "Gene & CpG"],
-      ["/compare", "Compare"],
+      ["/genome", "Atlas & Browser"],
+      ["/spatial", "Spatial"],
+      ["/variants", "Variants"],
+      ["/tools", "Online Tools"],
       ["/downloads", "Downloads & API"],
     ]
   : [

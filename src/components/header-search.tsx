@@ -39,6 +39,14 @@ export function HeaderSearch({ variant = "inline" }: { variant?: "inline" | "dra
       inputRef.current?.focus();
       return;
     }
+    if (/^rs\d+$/i.test(query)) {
+      router.push(`/variants/${query.toLowerCase()}`);
+      return;
+    }
+    if (/^EH38E/i.test(query)) {
+      router.push(`/genome?q=${encodeURIComponent(query)}`);
+      return;
+    }
     router.push(`/browser?q=${encodeURIComponent(query)}`);
   };
 

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { DataSource } from "@/components/data-source";
 import { Badge } from "@/components/ui/badge";
+import { ConfidenceBadge } from "@/components/confidence-badge";
 import { humanize } from "@/lib/format";
 import { fullTopCpgsForGroup, GROUP_TOP_N_CPGS } from "@/lib/group-top-cpgs";
 import { getGroup } from "@/lib/pilot";
@@ -67,9 +68,17 @@ export default async function GroupPage({
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <ConfidenceBadge
+            group={{
+              group_id: group.group_id,
+              n_cells: group.n_cells,
+              n_donors: group.n_donors,
+              n_datasets: group.n_datasets,
+            }}
+          />
           {group.high_confidence ? (
             <Badge tone="primary" dot>
-              High-confidence group
+              Well supported
             </Badge>
           ) : (
             <Badge tone="warm" dot>

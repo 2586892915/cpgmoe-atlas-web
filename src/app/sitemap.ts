@@ -9,12 +9,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     { path: "/", priority: 1 },
+    { path: "/genome", priority: 0.95 },
     { path: "/atlas", priority: 0.9 },
     { path: "/spatial", priority: 0.9 },
     { path: "/tissues", priority: 0.9 },
-    { path: "/browser", priority: 0.9 },
+    { path: "/browser", priority: 0.85 },
+    { path: "/variants", priority: 0.85 },
+    { path: "/tools", priority: 0.9 },
     { path: "/compare", priority: 0.7 },
     { path: "/downloads", priority: 0.6 },
+    { path: "/help", priority: 0.6 },
     { path: "/methods", priority: 0.5 },
     { path: "/about", priority: 0.5 },
   ].map(({ path, priority }) => ({

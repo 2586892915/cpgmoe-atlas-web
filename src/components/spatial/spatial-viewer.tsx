@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, Maximize2, RotateCcw } from "lucide-react";
+import { DISEASE_LABEL, MOCK_SECTIONS, SCORE_LABELS, mockSpatialPayload } from "@/lib/mock-atlas";
 
 type ScoreMeta = {
   key: string;
@@ -24,6 +25,10 @@ export type SpatialDataset = {
   defaultScore: string;
   scores: ScoreMeta[];
   topLabels: [string, number][];
+  simulated?: boolean;
+  organ?: string;
+  disease?: string;
+  platform?: string;
 };
 
 type Spot = {
@@ -76,11 +81,39 @@ function colorFor(value: number, min: number, max: number, diverging: boolean) {
 }
 
 export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
-  const [selectedId, setSelectedId] = useState(catalog[0]?.id ?? "");
+  const allSections = useMemo<SpatialDataset[]>(() => {
+    const realMeta: Record<string, Partial<SpatialDataset>> = {
+      dlpfc_151673: { organ: "Brain", disease: "normal", platform: "Visium" },
+      breast_GSM7782699: { organ: "Breast", disease: "tumour", platform: "Visium FFPE" },
+      gbm_GBM1: { organ: "Brain", disease: "tumour", platform: "Visium" },
+      heart_control_P1: { organ: "Heart", disease: "normal", platform: "Visium" },
+      heart_ischemic_P3: { organ: "Heart", disease: "ischaemic", platform: "Visium" },
+    };
+    return [
+      ...catalog.map((entry) => ({ ...entry, ...realMeta[entry.id] })),
+      ...MOCK_SECTIONS.map((section) => mockSpatialPayload(section)),
+    ];
+  }, [catalog]);
+  const [organ, setOrgan] = useState("all");
+  const [disease, setDisease] = useState("all");
+  const [platform, setPlatform] = useState("all");
+
+  const visible = useMemo(
+    () =>
+      allSections.filter(
+        (entry) =>
+          (organ === "all" || entry.organ === organ) &&
+          (disease === "all" || entry.disease === disease) &&
+          (platform === "all" || entry.platform === platform),
+      ),
+    [allSections, organ, disease, platform],
+  );
+
+  const [selectedId, setSelectedId] = useState(allSections[0]?.id ?? "");
   const [payload, setPayload] = useState<SpatialPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [scoreKey, setScoreKey] = useState(catalog[0]?.defaultScore ?? "");
+  const [scoreKey, setScoreKey] = useState(allSections[0]?.defaultScore ?? "");
   const [hover, setHover] = useState<{
     x: number;
     y: number;
@@ -93,9 +126,29 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
   const dragRef = useRef<{ x: number; y: number; tx: number; ty: number } | null>(null);
 
   useEffect(() => {
+    if (visible.length && !visible.some((entry) => entry.id === selectedId)) {
+      setSelectedId(visible[0].id);
+    }
+  }, [visible, selectedId]);
+
+  useEffect(() => {
     let cancelled = false;
+    const found = allSections.find((entry) => entry.id === selectedId);
+    if (!found) return;
     setLoading(true);
     setError(null);
+    setPicked(null);
+    setHover(null);
+    setView({ scale: 1, tx: 0, ty: 0 });
+
+    if (found.simulated) {
+      const data = found as SpatialPayload;
+      setPayload(data);
+      setScoreKey(data.defaultScore);
+      setLoading(false);
+      return;
+    }
+
     fetch(`/spatial/${selectedId}.json`, { cache: "force-cache" })
       .then(async (response) => {
         if (!response.ok) throw new Error("Spatial section unavailable");
@@ -103,11 +156,14 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
       })
       .then((data) => {
         if (cancelled) return;
-        setPayload(data);
+        setPayload({
+          ...data,
+          scores: data.scores.map((entry) => ({
+            ...entry,
+            label: SCORE_LABELS[entry.key] ?? entry.label,
+          })),
+        });
         setScoreKey(data.defaultScore);
-        setPicked(null);
-        setHover(null);
-        setView({ scale: 1, tx: 0, ty: 0 });
       })
       .catch((cause: Error) => {
         if (!cancelled) setError(cause.message);
@@ -118,7 +174,7 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
     return () => {
       cancelled = true;
     };
-  }, [selectedId]);
+  }, [selectedId, allSections]);
 
   const score = payload?.scores.find((entry) => entry.key === scoreKey) ?? payload?.scores[0];
   const domain = useMemo(() => {
@@ -257,9 +313,54 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
   return (
     <div className="mt-5 grid gap-5 lg:grid-cols-[270px_minmax(0,1fr)]">
       <aside className="panel h-fit p-4">
-        <p className="micro-label">Sections</p>
+        <p className="micro-label">Filter</p>
         <div className="mt-2 grid gap-1.5">
-          {catalog.map((entry) => (
+          <select
+            value={organ}
+            onChange={(event) => setOrgan(event.target.value)}
+            aria-label="Organ"
+            className="h-8 w-full border border-line bg-white px-1.5 text-[10px] text-ink-soft"
+          >
+            <option value="all">All organs</option>
+            {[...new Set(allSections.map((entry) => entry.organ).filter(Boolean))].map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
+          </select>
+          <select
+            value={disease}
+            onChange={(event) => setDisease(event.target.value)}
+            aria-label="Condition"
+            className="h-8 w-full border border-line bg-white px-1.5 text-[10px] text-ink-soft"
+          >
+            <option value="all">Normal + disease</option>
+            {(["normal", "tumour", "ischaemic", "inflammatory"] as const).map((value) => (
+              <option key={value} value={value}>
+                {DISEASE_LABEL[value]}
+              </option>
+            ))}
+          </select>
+          <select
+            value={platform}
+            onChange={(event) => setPlatform(event.target.value)}
+            aria-label="Platform"
+            className="h-8 w-full border border-line bg-white px-1.5 text-[10px] text-ink-soft"
+          >
+            <option value="all">All platforms</option>
+            {[...new Set(allSections.map((entry) => entry.platform).filter(Boolean))].map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <p className="micro-label mt-4">
+          Sections <span className="text-ink-faint">({visible.length})</span>
+        </p>
+        <div className="mt-2 grid max-h-[420px] gap-1.5 overflow-y-auto pr-1">
+          {visible.map((entry) => (
             <button
               key={entry.id}
               type="button"
@@ -275,7 +376,8 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
                 <span className="text-[9px] text-ink-faint">{entry.n_spots.toLocaleString("en-US")} spots</span>
               </span>
               <span className="mt-0.5 block truncate text-[9px] text-ink-faint">
-                {entry.dataset} · {entry.section}
+                {entry.simulated ? "simulated · " : ""}
+                {entry.platform ?? entry.assay}
               </span>
             </button>
           ))}
@@ -333,6 +435,7 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
                 <h2 className="mt-1 text-[22px] font-semibold text-ink">{payload.title}</h2>
                 <p className="mt-1 text-[11px] text-ink-soft">
                   {payload.dataset} · {payload.assay} · {payload.n_spots.toLocaleString("en-US")} spots
+                  {payload.simulated ? " · simulated section" : ""}
                 </p>
               </div>
               <div className="flex items-center gap-1.5">

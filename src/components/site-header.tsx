@@ -19,19 +19,23 @@ const BASE_LINKS = [
 
 const PRIMARY_LINKS = IS_PILOT
   ? [
-      { href: "/atlas", label: "Atlas" },
+      { href: "/genome", label: "Atlas & Browser" },
       { href: "/spatial", label: "Spatial" },
-      { href: "/tissues", label: "Tissues" },
-      { href: "/browser", label: "Gene & CpG" },
-      { href: "/compare", label: "Compare" },
+      { href: "/variants", label: "Variants" },
+      { href: "/tools", label: "Online Tools" },
       { href: "/downloads", label: "Downloads" },
     ]
   : BASE_LINKS;
 
 const SECONDARY_LINKS = [
   { href: "/methods", label: "Methods" },
+  { href: "/help", label: "Help" },
   { href: "/about", label: "About" },
 ];
+
+const RELATED: Record<string, string[]> = {
+  "/genome": ["/atlas", "/browser", "/tissues", "/compare"],
+};
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -46,7 +50,9 @@ export function SiteHeader() {
   }
 
   const isActive = (href: string) =>
-    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+    pathname === href ||
+    (href !== "/" && pathname.startsWith(`${href}/`)) ||
+    (RELATED[href]?.some((p) => pathname === p || pathname.startsWith(`${p}/`)) ?? false);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">

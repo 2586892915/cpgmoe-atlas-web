@@ -36,9 +36,9 @@ export const ACTIVE_DATA_MODE: AtlasMode =
 export const IS_PILOT = ACTIVE_DATA_MODE === "pilot_predicted";
 
 export const MODE_BANNER = IS_PILOT
-  ? "Pilot release"
+  ? "Predicted release"
   : "Demo environment — synthetic data only";
 
 export const MODE_BANNER_DETAIL = IS_PILOT
-  ? "3.0M cells · 2,093 groups · 485,403 CpGs"
+  ? "3.0M cells · 2,093 groups · 485,403 CpGs · all values predicted"
   : "Illustrative values only.";

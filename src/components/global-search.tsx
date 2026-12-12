@@ -10,8 +10,9 @@ import { Badge } from "@/components/ui/badge";
 const EXAMPLES = IS_PILOT
   ? [
       { label: "PTPRN2", value: "PTPRN2" },
-      { label: "cg26173773", value: "cg26173773" },
-      { label: "chrX:90,689,602-90,690,119", value: "chrX:90689602-90690119" },
+      { label: "EH38E…", value: "EH38E0000000" },
+      { label: "rs…", value: "rs100000" },
+      { label: "chr7:157,539,037-158,587,788", value: "chr7:157539037-158587788" },
     ]
   : [
       { label: "TP53", value: "TP53" },
@@ -29,10 +30,18 @@ export function GlobalSearch({ autoFocus = false }: { autoFocus?: boolean }) {
     event.preventDefault();
     const query = value.trim();
     if (!query) {
-      setError("Enter a gene symbol, CpG probe ID, or GRCh38 region.");
+      setError("Enter a gene symbol, cCRE, variant, CpG probe ID, or GRCh38 region.");
       return;
     }
     setError(null);
+    if (/^rs\d+$/i.test(query)) {
+      router.push(`/variants/${query.toLowerCase()}`);
+      return;
+    }
+    if (/^EH38E/i.test(query)) {
+      router.push(`/genome?q=${encodeURIComponent(query)}`);
+      return;
+    }
     router.push(`/browser?q=${encodeURIComponent(query)}`);
   };
 

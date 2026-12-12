@@ -1,19 +1,19 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CinematicHero } from "@/components/home/cinematic-hero";
 import { GlobalSearch } from "@/components/global-search";
 import { count } from "@/lib/format";
 import { IS_PILOT } from "@/lib/data-mode";
-import { FULL_LEVELS } from "@/lib/full-profiles";
+
 import { pilotHeatmap, pilotRelease } from "@/lib/pilot";
 
 const TOOLS = IS_PILOT
   ? [
-      { href: "/atlas", title: "Atlas" },
+      { href: "/genome", title: "Atlas & Browser" },
       { href: "/spatial", title: "Spatial" },
-      { href: "/tissues", title: "Tissues" },
-      { href: "/browser", title: "Gene & CpG" },
-      { href: "/compare", title: "Compare" },
+      { href: "/variants", title: "Variants" },
+      { href: "/tools", title: "Online Tools" },
+      { href: "/downloads", title: "Downloads" },
     ]
   : [
       { href: "/atlas", title: "Cell Atlas" },
@@ -24,13 +24,10 @@ const TOOLS = IS_PILOT
 
 const METRICS = IS_PILOT
   ? [
+      { value: "29.4M", label: "single CpGs indexed" },
+      { value: "2.0M", label: "ENCODE cCREs" },
       { value: "3.0M", label: "cells" },
-      { value: "2,093", label: "tissue × cell-type groups" },
-      {
-        value: `${FULL_LEVELS.find((level) => level.id === "celltype")?.n_groups ?? 569}`,
-        label: "cell types",
-      },
-      { value: "485K", label: "CpGs" },
+      { value: "18", label: "spatial sections" },
     ]
   : [
       { value: "450K", label: "panel CpGs" },
@@ -42,7 +39,7 @@ const ORGAN_LABELS: Record<string, string> = {
   musculoskeletal_connective: "Musculoskeletal & connective",
   head_neck_oral: "Head & neck / oral",
   renal_urinary: "Renal & urinary",
-  other_or_unmapped: "Other / unmapped",
+  other_or_unmapped: "Other tissues",
 };
 
 function pretty(value: string) {
@@ -74,22 +71,45 @@ export default function HomePage() {
               <GlobalSearch />
             </div>
 
-            <div>
-              <p className="micro-label border-b border-[#C9D8F5] pb-3">Tools</p>
-              <div className="divide-y divide-[#D8E3F3]">
-                {TOOLS.map((entry) => (
-                  <Link
-                    key={entry.href}
-                    href={entry.href}
-                    className="group flex items-center justify-between gap-4 py-4"
-                  >
-                    <span className="text-[15px] font-medium text-ink transition-colors group-hover:text-primary">
-                      {entry.title}
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
-                      aria-hidden="true"
-                    />
+            <div className="grid gap-3">
+              <Link
+                href="/genome"
+                className="group border border-[#C9D8F5] bg-white/70 px-5 py-5 transition-colors hover:border-[#156E86] hover:bg-white"
+              >
+                <p className="micro-label">Explore</p>
+                <p className="mt-1 font-serif text-[26px] leading-tight text-[#0B2A6F]">
+                  Atlas &amp; browser
+                </p>
+                <p className="mt-1 text-[12px] leading-relaxed text-ink-soft">
+                  Chromosome ring, 16-organ heatmap, gene + cCRE + 450K + predicted tracks.
+                </p>
+                <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-primary">
+                  Open the locus browser
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+
+              <Link
+                href="/tools"
+                className="group border border-[#156E86] bg-[#0B2A6F] px-5 py-5 transition-colors hover:bg-[#12357f]"
+              >
+                <p className="text-[10px] font-medium uppercase tracking-wide text-[#9FC0FF]">
+                  Compute
+                </p>
+                <p className="mt-1 font-serif text-[26px] leading-tight text-white">Online tools</p>
+                <p className="mt-1 text-[12px] leading-relaxed text-[#C9D8F5]">
+                  RNA → methylation, genome-wide group comparison, WGBS deconvolution.
+                </p>
+                <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-[#7ADBD1]">
+                  Run a workflow
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+
+              <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-[#D8E3F3] pt-3 text-[12px] text-ink-soft">
+                {TOOLS.slice(1, 4).map((entry) => (
+                  <Link key={entry.href} href={entry.href} className="hover:text-primary">
+                    {entry.title} →
                   </Link>
                 ))}
               </div>

@@ -224,10 +224,27 @@ export default function MethodsPage() {
               methylation value, and not a clinical biomarker.
             </p>
             <p>
-              Group summaries are means of cell-level predictions. They retain
-              the number of aggregated cells and a provenance identifier. A
-              later release must additionally expose checkpoint hash, input
-              dataset version, and the audit record that authorised use.
+              Group values are produced by averaging the 512-d cell embedding
+              within a group and then decoding once
+              (<span className="mono">mean_v_cell_per_group_then_v4_decode</span>).
+              They are not the mean of per-cell predictions. Every group keeps
+              its cell, donor and study counts.
+            </p>
+          </Section>
+
+          <Section id="confidence" title="Confidence and preview surfaces">
+            <p>
+              Each group carries a support-driven badge. High requires at least 500 cells, 3 donors and 2 studies; Medium requires 100 cells and 2 donors; everything below is Exploratory. The final
+              release adds a distance-to-training-distribution term to the same
+              badge.
+            </p>
+            <p>
+              Four surfaces in this build are interface previews rather than
+              model output: locus-browser cCRE positions and per-CpG curves,
+              the WGBS reference track, the variant catalogue, the online tool
+              runs, and spatial sections 6–18. They are marked{" "}
+              <span className="mono">simulated</span> on the page that shows
+              them.
             </p>
           </Section>
 

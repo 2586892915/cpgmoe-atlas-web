@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { DataSource } from "@/components/data-source";
 import { Badge } from "@/components/ui/badge";
+import { ConfidenceBadge } from "@/components/confidence-badge";
 import { humanize } from "@/lib/format";
 import {
   getTissue,
@@ -93,8 +94,11 @@ export default async function TissuePage({
             href={`/groups/${group.group_id}`}
             className="group grid gap-1 border-t border-line px-2 py-2.5 transition-colors hover:bg-paper-tint sm:grid-cols-[1.8fr_0.6fr_0.5fr_0.5fr_auto] sm:items-center sm:gap-3"
           >
-            <span className="truncate text-[12px] font-medium text-ink group-hover:text-primary">
-              {group.cell_type}
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="truncate text-[12px] font-medium text-ink group-hover:text-primary">
+                {group.cell_type}
+              </span>
+              <ConfidenceBadge group={{ ...group, group_id: group.group_id }} />
             </span>
             <span className="text-[10px] text-ink-faint sm:hidden">
               {group.n_cells.toLocaleString("en-US")} cells ·{" "}

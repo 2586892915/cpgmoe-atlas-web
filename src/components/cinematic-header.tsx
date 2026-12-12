@@ -93,7 +93,7 @@ export function CinematicHeader() {
                 overHero ? "text-[#A9BCEB]" : "text-[#475569]"
               }`}
             >
-              从转录组推断单细胞甲基化
+              Predicting single-cell methylation from the transcriptome
             </span>
           </div>
 
