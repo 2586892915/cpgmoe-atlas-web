@@ -57,7 +57,7 @@ const COMPACT_LABELS: Record<string, string> = {
   "Head Neck Oral": "Head & neck",
   "Eye Retina": "Eye / retina",
   "Renal Urinary": "Renal / urinary",
-  "Other Or Unmapped": "Other / unmapped",
+  "Other Or Unmapped": "Other tissues",
 };
 
 function prettyLabel(value: string) {

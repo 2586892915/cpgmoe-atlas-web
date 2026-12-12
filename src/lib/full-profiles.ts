@@ -70,6 +70,32 @@ export function fullMeta(level: FullLevel) {
 const cache = new Map<string, number[]>();
 const CACHE_LIMIT = 512;
 
+const matrixCache = new Map<string, Uint8Array>();
+
+/**
+ * Downloads a whole level matrix. Only safe for small levels: organ is
+ * 7.8 MB, tissue 100 MB. Callers must not use this for celltype or
+ * tissue_celltype.
+ */
+export async function readFullMatrix(level: FullLevel): Promise<Uint8Array> {
+  const meta = META[level];
+  const cached = matrixCache.get(level);
+  if (cached) return cached;
+
+  const response = await fetch(`${BASE_URL}/${FILES[level]}`, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`matrix fetch failed (${response.status})`);
+  }
+  const matrix = new Uint8Array(await response.arrayBuffer());
+  const expected = meta.n_cpgs * meta.n_groups;
+  if (matrix.length !== expected) {
+    throw new Error(`matrix size mismatch (${matrix.length} of ${expected})`);
+  }
+  matrixCache.clear();
+  matrixCache.set(level, matrix);
+  return matrix;
+}
+
 export async function readFullRecord(
   level: FullLevel,
   cpgIndex: number,

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { CURRENT_MODEL, modelLabel } from "@/lib/model";
 import { IS_PILOT } from "@/lib/data-mode";
 
@@ -35,7 +35,7 @@ export function DataSource({
       <span aria-hidden="true">·</span>
       <span>predicted β, not measured methylation</span>
       <Link
-        href="/methods#model"
+        href="/docs#model"
         className="ml-auto text-primary hover:underline"
       >
         Source →

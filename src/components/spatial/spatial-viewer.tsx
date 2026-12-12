@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, Maximize2, RotateCcw } from "lucide-react";
-import { DISEASE_LABEL, MOCK_SECTIONS, SCORE_LABELS, mockSpatialPayload } from "@/lib/mock-atlas";
+import { HIDDEN_SCORES, SCORE_LABELS, prettyTopLabel } from "@/lib/spatial-labels";
 
 type ScoreMeta = {
   key: string;
@@ -89,10 +89,7 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
       heart_control_P1: { organ: "Heart", disease: "normal", platform: "Visium" },
       heart_ischemic_P3: { organ: "Heart", disease: "ischaemic", platform: "Visium" },
     };
-    return [
-      ...catalog.map((entry) => ({ ...entry, ...realMeta[entry.id] })),
-      ...MOCK_SECTIONS.map((section) => mockSpatialPayload(section)),
-    ];
+    return catalog.map((entry) => ({ ...entry, ...realMeta[entry.id] }));
   }, [catalog]);
   const [organ, setOrgan] = useState("all");
   const [disease, setDisease] = useState("all");
@@ -140,14 +137,6 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
     setPicked(null);
     setHover(null);
     setView({ scale: 1, tx: 0, ty: 0 });
-
-    if (found.simulated) {
-      const data = found as SpatialPayload;
-      setPayload(data);
-      setScoreKey(data.defaultScore);
-      setLoading(false);
-      return;
-    }
 
     fetch(`/spatial/${selectedId}.json`, { cache: "force-cache" })
       .then(async (response) => {
@@ -335,9 +324,9 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
             className="h-8 w-full border border-line bg-white px-1.5 text-[10px] text-ink-soft"
           >
             <option value="all">Normal + disease</option>
-            {(["normal", "tumour", "ischaemic", "inflammatory"] as const).map((value) => (
+            {(["normal", "tumour", "ischaemic"] as const).map((value) => (
               <option key={value} value={value}>
-                {DISEASE_LABEL[value]}
+                {value === "normal" ? "Normal" : value === "tumour" ? "Tumour" : "Ischaemic"}
               </option>
             ))}
           </select>
@@ -376,7 +365,6 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
                 <span className="text-[9px] text-ink-faint">{entry.n_spots.toLocaleString("en-US")} spots</span>
               </span>
               <span className="mt-0.5 block truncate text-[9px] text-ink-faint">
-                {entry.simulated ? "simulated · " : ""}
                 {entry.platform ?? entry.assay}
               </span>
             </button>
@@ -387,7 +375,9 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
           <>
             <p className="micro-label mt-5">Score</p>
             <div className="mt-2 grid gap-1">
-              {payload.scores.map((entry) => (
+              {payload.scores
+                .filter((entry) => !HIDDEN_SCORES.has(entry.key))
+                .map((entry) => (
                 <button
                   key={entry.key}
                   type="button"
@@ -407,7 +397,7 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
               <div className="mt-2 grid gap-1">
                 {payload.topLabels.slice(0, 6).map(([label, count]) => (
                   <div key={label} className="flex items-center justify-between gap-2 text-[10px]">
-                    <span className="truncate text-ink-soft">{label}</span>
+                    <span className="truncate text-ink-soft">{prettyTopLabel(label)}</span>
                     <span className="tabular shrink-0 text-ink-faint">{count}</span>
                   </div>
                 ))}
@@ -435,7 +425,6 @@ export function SpatialViewer({ catalog }: { catalog: SpatialDataset[] }) {
                 <h2 className="mt-1 text-[22px] font-semibold text-ink">{payload.title}</h2>
                 <p className="mt-1 text-[11px] text-ink-soft">
                   {payload.dataset} · {payload.assay} · {payload.n_spots.toLocaleString("en-US")} spots
-                  {payload.simulated ? " · simulated section" : ""}
                 </p>
               </div>
               <div className="flex items-center gap-1.5">

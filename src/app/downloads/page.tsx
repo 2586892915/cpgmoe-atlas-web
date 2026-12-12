@@ -146,38 +146,6 @@ export default function DownloadsPage() {
         </section>
       ) : null}
 
-      <section className="mt-8" aria-labelledby="planned-heading">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-line pb-2">
-          <div>
-            <h2 id="planned-heading" className="text-[18px] font-semibold text-ink">
-              Planned products
-            </h2>
-            <p className="mt-1 text-[11px] text-ink-faint">
-              Shipped with the final model release. File names and schemas are fixed here so the
-              interface can be reviewed; the files themselves are not downloadable yet.
-            </p>
-          </div>
-          <Badge tone="warm" dot>
-            Simulated / planned
-          </Badge>
-        </div>
-        <div className="mt-3 divide-y divide-line border-y border-line">
-          {[
-            ["cCRE panel matrix", "2.0M ENCODE4 cCREs × 2,093 groups", "uint8, CpG-major, same Range layout as the 450K bins"],
-            ["UMR reference dictionary", "14 lineages × 1,680 UMR markers", "For bulk WGBS / array deconvolution"],
-            ["Variant effect table", "GWAS Catalog + GTEx / GoDMC / BLUEPRINT meQTL", "Δβ per cell type, ±250 bp profile, motif disruption"],
-            ["Spatial sections", "18 sections · normal / tumour / ischaemic", "Per-spot module scores and labels"],
-            ["Python client", "pip install cpgmoe-atlas", "Range reader, profile lookup, compare helper"],
-          ].map(([name, scale, detail]) => (
-            <div key={name} className="grid gap-1 py-3 sm:grid-cols-[1.1fr_1.1fr_1.6fr] sm:items-center sm:gap-4">
-              <span className="text-[13px] font-medium text-ink">{name}</span>
-              <span className="text-[11px] text-ink-soft">{scale}</span>
-              <span className="text-[11px] text-ink-faint">{detail}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="mt-8" aria-labelledby="models-heading">
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-line pb-2">
           <div>

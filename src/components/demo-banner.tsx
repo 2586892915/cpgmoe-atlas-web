@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,7 +18,7 @@ export function DemoBanner() {
           {MODE_BANNER_DETAIL}
         </span>
         <Link
-          href="/methods#data-status"
+          href="/docs#content"
           className="ml-auto underline decoration-warm/40 underline-offset-2 hover:decoration-warm"
         >
           Details

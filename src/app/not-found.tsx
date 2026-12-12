@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const LINKS = [
-  { href: "/atlas", label: "Pan-tissue Atlas" },
-  { href: "/tissues", label: "Browse tissues" },
-  { href: "/browser", label: "Search a gene or CpG" },
+  { href: "/explore?tab=overview", label: "Explore the atlas" },
+  { href: "/explore?tab=tissues", label: "Browse tissues & cells" },
+  { href: "/explore?tab=gene", label: "Search a gene or CpG" },
   { href: "/spatial", label: "Spatial sections" },
 ];
 

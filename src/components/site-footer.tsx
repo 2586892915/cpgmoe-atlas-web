@@ -2,21 +2,13 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { IS_PILOT } from "@/lib/data-mode";
 
-const PORTAL_LINKS = IS_PILOT
-  ? [
-      ["/genome", "Atlas & Browser"],
-      ["/spatial", "Spatial"],
-      ["/variants", "Variants"],
-      ["/tools", "Online Tools"],
-      ["/downloads", "Downloads & API"],
-    ]
-  : [
-      ["/datasets", "Explore datasets"],
-      ["/atlas", "Cell Atlas"],
-      ["/browser", "Gene & CpG Browser"],
-      ["/compare", "Compare groups"],
-      ["/downloads", "Downloads & API"],
-    ];
+const PORTAL_LINKS = [
+  ["/explore", "Explore"],
+  ["/spatial", "Spatial"],
+  ["/tools", "Tools"],
+  ["/downloads", "Downloads & API"],
+  ["/docs", "Documentation"],
+];
 
 export function SiteFooter() {
   return (
@@ -43,19 +35,21 @@ export function SiteFooter() {
         <div>
           <p className="micro-label">Documentation</p>
           <ul className="mt-3 grid gap-2 text-[13px] text-ink-soft">
-            <li><Link className="hover:text-primary" href="/about">About the atlas</Link></li>
-            <li><Link className="hover:text-primary" href="/methods">Methods &amp; limitations</Link></li>
-            <li><Link className="hover:text-primary" href="/about#data-policies">Data policies</Link></li>
-            <li><Link className="hover:text-primary" href="/about#citations">Source &amp; citations</Link></li>
+            <li><Link className="hover:text-primary" href="/docs#start">Getting started</Link></li>
+            <li><Link className="hover:text-primary" href="/docs#model">Model &amp; aggregation</Link></li>
+            <li><Link className="hover:text-primary" href="/docs#boundaries">Limitations</Link></li>
+            <li><Link className="hover:text-primary" href="/docs#about">Data policy &amp; citation</Link></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-line">
         <div className="shell flex flex-col gap-1 py-4 text-[11px] text-ink-faint sm:flex-row sm:items-center sm:justify-between">
+          <span>CPGMoE Atlas · {IS_PILOT ? "Predicted release" : "Phase 0"}</span>
           <span>
-            CPGMoE Atlas · {IS_PILOT ? "Pilot release" : "Phase 0"}
+            {IS_PILOT
+              ? "Research use · predicted values, not measured methylation"
+              : "Synthetic demo only · Research use"}
           </span>
-          <span>{IS_PILOT ? "Research use · predicted values" : "Synthetic demo only · Research use"}</span>
         </div>
       </div>
     </footer>
