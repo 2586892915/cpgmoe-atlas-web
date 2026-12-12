@@ -11,11 +11,13 @@ const ROUTES = (process.env.ROUTES || "/").split(",");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 (async () => {
+  const args = ["--no-sandbox", "--disable-gpu", "--hide-scrollbars"];
+  if (process.env.PROXY) args.push(`--proxy-server=${process.env.PROXY}`);
   const browser = await puppeteer.launch({
     executablePath: EDGE,
     headless: "new",
     protocolTimeout: 180000,
-    args: ["--no-sandbox", "--disable-gpu", "--hide-scrollbars"],
+    args,
   });
   const page = await browser.newPage();
   await page.setViewport({ width: WIDTH, height: HEIGHT });
